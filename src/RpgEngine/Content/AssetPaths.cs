@@ -34,15 +34,15 @@ public static class AssetPaths
 
     public static class SFX
     {
-        public const string MenuNav     = "SFX/menu_nav";
-        public const string MenuSelect  = "SFX/menu_select";
-        public const string MenuCancel  = "SFX/menu_cancel";
-        public const string MenuUp      = "SFX/menu_up";
-        public const string MenuDown    = "SFX/menu_down";
-        public const string GameStart   = "SFX/game_start";
-        public const string BattleStart = "SFX/battle_start";
-        public const string VoiceOne    = "SFX/voice_one";
-        public const string VoiceTwo    = "SFX/voice_two";
+        public const string MenuNav     = "SFX/menuNav";
+        public const string MenuSelect  = "SFX/menuSelect";
+        public const string MenuCancel  = "SFX/menuCancel";
+        public const string MenuUp      = "SFX/menuUp";
+        public const string MenuDown    = "SFX/menuDown";
+        public const string GameStart   = "SFX/gameStart";
+        public const string BattleStart = "SFX/battleStart";
+        public const string VoiceOne    = "SFX/voiceOne";
+        public const string VoiceTwo    = "SFX/voiceTwo";
     }
 
     public static class BGM

@@ -1,6 +1,9 @@
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
+using RpgEngine.Audio;
+using RpgEngine.Content;
 using RpgEngine.Core;
 using RpgEngine.UI;
 
@@ -27,12 +30,15 @@ public class TitleScreen : GameScreen
         _dialog.IsVisible = true;
         _dialog.LoadContent(content, ScreenManager.Input);
 
+        var navSound = content.Load<SoundEffect>(AssetPaths.SFX.MenuNav);
+
         _dialog.ShowMenu(new List<MenuItem>
         {
             new("New Game", () => { }),
             new("Continue", () => { }),
             new("Exit",     () => ScreenManager.ExitGame()),
-        }, ScreenManager.Input);
+        }, ScreenManager.Input,
+        onNavigate: () => navSound.Play(AudioManager.VolumeSfxSoft, 0f, 0f));
     }
 
     /// <summary>Called when this screen is pushed onto the stack.</summary>

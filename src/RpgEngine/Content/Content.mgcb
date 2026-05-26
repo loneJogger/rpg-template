@@ -33,3 +33,33 @@
 /processorParam:TextureFormat=Color
 /build:UI/dialog_border.png
 
+#begin SFX/menuNav.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/build:SFX/menuNav.wav
+
+#begin SFX/menuSelect.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/build:SFX/menuSelect.wav
+
+#begin SFX/menuCancel.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/build:SFX/menuCancel.wav
+
+#begin SFX/menuUp.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/build:SFX/menuUp.wav
+
+#begin SFX/menuDown.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/build:SFX/menuDown.wav
+

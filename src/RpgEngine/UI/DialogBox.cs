@@ -60,9 +60,9 @@ public class DialogBox : UIElement
     }
 
     /// <summary>Opens the dialog box in menu mode with the given items.</summary>
-    public void ShowMenu(List<MenuItem> items, InputManager input)
+    public void ShowMenu(List<MenuItem> items, InputManager input, Action? onNavigate = null)
     {
-        _menu = new Menu(items, input) { Bounds = InnerBounds };
+        _menu = new Menu(items, input) { Bounds = InnerBounds, OnNavigate = onNavigate };
         _menu.LoadContent(_content!);
         _mode = DialogMode.Menu;
         Active = true;
