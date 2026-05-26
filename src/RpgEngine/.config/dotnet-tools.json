@@ -8,16 +8,10 @@
         "mgcb"
       ]
     },
-    "dotnet-mgcb-editor": {
+    "dotnet-mgcb-editor-mac": {
       "version": "3.8.4.1",
       "commands": [
-        "mgcb-editor"
-      ]
-    },
-    "dotnet-mgcb-editor-linux": {
-      "version": "3.8.4.1",
-      "commands": [
-        "mgcb-editor-linux"
+        "mgcb-editor-mac"
       ]
     },
     "dotnet-mgcb-editor-windows": {
@@ -26,10 +20,10 @@
         "mgcb-editor-windows"
       ]
     },
-    "dotnet-mgcb-editor-mac": {
+    "dotnet-mgcb-editor-linux": {
       "version": "3.8.4.1",
       "commands": [
-        "mgcb-editor-mac"
+        "mgcb-editor-linux"
       ]
     }
   }
