@@ -7,6 +7,10 @@ using RpgEngine.Core;
 
 namespace RpgEngine.UI;
 
+/// <summary>
+/// A navigable vertical list of MenuItems. Handles input, selection, and rendering.
+/// Confirm: Z or Enter. Cancel: X or Escape. Navigate: Up/Down arrows.
+/// </summary>
 public class Menu : UIElement
 {
     private readonly List<MenuItem> _items;
@@ -14,7 +18,10 @@ public class Menu : UIElement
     private SpriteFont? _font;
     private int _selectedIndex;
 
+    /// <summary>Invoked when the player presses the cancel key. Optional.</summary>
     public Action? OnCancel { get; set; }
+
+    /// <summary>The currently highlighted menu item.</summary>
     public MenuItem SelectedItem => _items[_selectedIndex];
 
     public Menu(List<MenuItem> items, InputManager input)
@@ -23,6 +30,7 @@ public class Menu : UIElement
         _input = input;
     }
 
+    /// <summary>Must be called from the owning screen's LoadContent before this menu is used.</summary>
     public void LoadContent(ContentManager content)
     {
         _font = content.Load<SpriteFont>(AssetPaths.UI.Font);

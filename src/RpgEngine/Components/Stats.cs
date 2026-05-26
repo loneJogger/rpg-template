@@ -1,5 +1,9 @@
 namespace RpgEngine.Components;
 
+/// <summary>
+/// Holds the numerical combat and progression stats for a character.
+/// Attached to Character — not inherited.
+/// </summary>
 public class Stats
 {
     public int Level { get; set; } = 1;

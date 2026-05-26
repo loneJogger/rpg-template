@@ -1,5 +1,10 @@
 namespace RpgEngine.Content;
 
+/// <summary>
+/// Content pipeline asset paths. Pass these to ContentManager.Load&lt;T&gt;() to load assets.
+/// Paths are relative to the Content/ directory and omit the .xnb extension.
+/// Add new entries here as assets are imported into Content.mgcb.
+/// </summary>
 public static class AssetPaths
 {
     public static class UI
@@ -29,15 +34,15 @@ public static class AssetPaths
 
     public static class SFX
     {
-        public const string MenuNav    = "SFX/menu_nav";
-        public const string MenuSelect = "SFX/menu_select";
-        public const string MenuCancel = "SFX/menu_cancel";
-        public const string MenuUp     = "SFX/menu_up";
-        public const string MenuDown   = "SFX/menu_down";
-        public const string GameStart  = "SFX/game_start";
+        public const string MenuNav     = "SFX/menu_nav";
+        public const string MenuSelect  = "SFX/menu_select";
+        public const string MenuCancel  = "SFX/menu_cancel";
+        public const string MenuUp      = "SFX/menu_up";
+        public const string MenuDown    = "SFX/menu_down";
+        public const string GameStart   = "SFX/game_start";
         public const string BattleStart = "SFX/battle_start";
-        public const string VoiceOne   = "SFX/voice_one";
-        public const string VoiceTwo   = "SFX/voice_two";
+        public const string VoiceOne    = "SFX/voice_one";
+        public const string VoiceTwo    = "SFX/voice_two";
     }
 
     public static class BGM
