@@ -57,4 +57,7 @@ public class ScreenManager
         if (_screens.Count > 0)
             _screens.Peek().Draw(gameTime, spriteBatch);
     }
+
+    /// <summary>Exits the application cleanly.</summary>
+    public void ExitGame() => _game.Exit();
 }

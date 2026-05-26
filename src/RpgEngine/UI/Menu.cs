@@ -17,12 +17,25 @@ public class Menu : UIElement
     private readonly InputManager _input;
     private SpriteFont? _font;
     private int _selectedIndex;
+    private int _blinkTick;
 
-    /// <summary>Invoked when the player presses the cancel key. Optional.</summary>
+    /// <summary>Extra pixels between items, in addition to line height.</summary>
+    public int ItemGap { get; set; } = 0;
+
+    /// <summary>When true, Up/Down navigation is disabled. Selection still works.</summary>
+    public bool IsStatic { get; set; } = false;
+
+    /// <summary>Invoked when the player navigates up or down.</summary>
+    public Action? OnNavigate { get; set; }
+
+    /// <summary>Invoked when the player presses the cancel key.</summary>
     public Action? OnCancel { get; set; }
 
     /// <summary>The currently highlighted menu item.</summary>
     public MenuItem SelectedItem => _items[_selectedIndex];
+
+    /// <summary>Index of the currently highlighted item.</summary>
+    public int SelectedIndex => _selectedIndex;
 
     public Menu(List<MenuItem> items, InputManager input)
     {
@@ -40,11 +53,23 @@ public class Menu : UIElement
     {
         if (!IsVisible) return;
 
-        if (_input.WasJustPressed(Keys.Up))
-            _selectedIndex = (_selectedIndex - 1 + _items.Count) % _items.Count;
+        _blinkTick++;
 
-        if (_input.WasJustPressed(Keys.Down))
-            _selectedIndex = (_selectedIndex + 1) % _items.Count;
+        if (!IsStatic)
+        {
+            if (_input.WasJustPressed(Keys.Up))
+            {
+                _selectedIndex = (_selectedIndex - 1 + _items.Count) % _items.Count;
+                _blinkTick = 0;
+                OnNavigate?.Invoke();
+            }
+            if (_input.WasJustPressed(Keys.Down))
+            {
+                _selectedIndex = (_selectedIndex + 1) % _items.Count;
+                _blinkTick = 0;
+                OnNavigate?.Invoke();
+            }
+        }
 
         if (_input.WasJustPressed(Keys.Enter) || _input.WasJustPressed(Keys.Z))
         {
@@ -61,14 +86,28 @@ public class Menu : UIElement
         if (!IsVisible || _font == null) return;
 
         int lineHeight = _font.LineSpacing;
+        bool cursorVisible = (_blinkTick / 30) % 2 == 0;
+        int currentY = Bounds.Y;
 
         for (int i = 0; i < _items.Count; i++)
         {
             var item = _items[i];
-            var position = new Vector2(Bounds.X, Bounds.Y + i * lineHeight);
-            var color = item.IsEnabled ? Color.White : Color.Gray;
-            string prefix = i == _selectedIndex ? "> " : "  ";
-            spriteBatch.DrawString(_font, prefix + item.Label, position, color);
+            int itemHeight = item.HeightPx > 0 ? item.HeightPx : lineHeight;
+            var itemBounds = new Rectangle(Bounds.X, currentY, Bounds.Width, itemHeight);
+            bool isFocused = i == _selectedIndex;
+
+            if (item.DrawItem != null)
+            {
+                item.DrawItem(spriteBatch, itemBounds, isFocused, cursorVisible);
+            }
+            else
+            {
+                var color = item.IsEnabled ? Color.White : Color.Gray;
+                string prefix = (isFocused && cursorVisible) ? "> " : "  ";
+                spriteBatch.DrawString(_font, prefix + item.Label, new Vector2(itemBounds.X, itemBounds.Y), color);
+            }
+
+            currentY += itemHeight + ItemGap;
         }
     }
 }
